@@ -10,7 +10,7 @@ root.configure(background="navy")
 root.geometry("600x600")
 root.resizable(False, False)
 
-ScreenText = Label(root, text="hello", font=("Arial", 20))
+ScreenText = Label(root, text="A BATTLER'S DREAM \n Start?", font=("Arial", 20))
 
 
 B1 = Button(root, text="Yes", command=lambda: [command_tk.hide_button(B1), command_tk.hide_button(B2)], width=40, height=5)

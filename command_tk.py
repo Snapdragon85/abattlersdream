@@ -21,3 +21,6 @@ def confirm():
 def deny():
     global confirm
     confirm = 0
+
+def changetext(label, new_text):
+    label.configure(text=new_text)
