@@ -1,15 +1,16 @@
 import tkinter as tk
 from tkinter import *
-
-from command import *
+import random
+import time
 
 confirm = 0
+selected = "null"
 
 def hide_button(widget):
     widget.place_forget()
 
-def show_button(widget):
-    widget.pack()
+def show_button(widget, xpos, ypos):
+    widget.place(x=xpos, y=ypos)
     
 def shutDown():
     exitProgram = exit()
@@ -25,3 +26,14 @@ def deny():
 
 def changetext(new_text, label):
     label.configure(text=new_text)
+
+def name():
+    global selected
+    name_pool = ["Jared", "Nico", "Jay", "Chris", "Roy", "Scott", "Theodore",
+                "Emma", "Alexia", "Naomi", "Molly", "Julie", "Hazel", "Sebastian",
+                "Nathan", "Aarav", "Joseph", "Munem", "Jivin", "Vince", "Ayrown",
+                "John", "Dan", "Dilan", "Joshua", "Zakir", "Vicky", "Wallace", "Phil", "Brian"]
+    selected = "Fighter "+ random.choice(name_pool)+ " Would Like to Battle!" 
+
+def fight():
+    print("nut")
