@@ -1,11 +1,12 @@
 import tkinter as tk
 from tkinter import *
 
+from command import *
+
 confirm = 0
 
 def hide_button(widget):
     widget.place_forget()
-
 
 def show_button(widget):
     widget.pack()
@@ -22,5 +23,5 @@ def deny():
     global confirm
     confirm = 0
 
-def changetext(label, new_text):
+def changetext(new_text, label):
     label.configure(text=new_text)

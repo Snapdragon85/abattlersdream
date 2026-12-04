@@ -29,9 +29,7 @@ def name():
                 "Emma", "Alexia", "Naomi", "Molly", "Julie", "Hazel", "Sebastian",
                 "Nathan", "Aarav", "Joseph", "Munem", "Jivin", "Vince", "Ayrown",
                 "John", "Dan", "Dilan", "Joshua", "Zakir", "Vicky", "Wallace", "Phil", "Brian"]
-    selected = random.choice(name_pool)
-    print("Battler", selected, "would like to fight!")
-    wait(2.5)     
+    selected = random.choice(name_pool)    
 
 def whatdonext():
     global EnemyHealth
