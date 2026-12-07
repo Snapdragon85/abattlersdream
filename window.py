@@ -9,6 +9,12 @@ def battlebuttonsshow():
     command_tk.show_button(B_INFO, 305, 500)
     command_tk.show_button(B_QUIT, 435, 500)
 
+def hidebattlebuttons():
+    command_tk.hide_button(B_FIGHT)
+    command_tk.hide_button(B_SHOP)
+    command_tk.hide_button(B_INFO)
+    command_tk.hide_button(B_QUIT)
+
 root = tk.Tk()
 
 root.title("A Battler's Dream")
