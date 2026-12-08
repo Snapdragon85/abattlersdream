@@ -35,8 +35,8 @@ def infobuttonshide():
     command_tk.hide_button(B_INFO_BACK)
 
 def showhealthstats():
-    PlayerHealthLabel.place(x=15, y=470)
-    EnemyHealthLabel.place(x=435, y=470)
+    PlayerHealthLabel.place(x=15, y=475)
+    EnemyHealthLabel.place(x=435, y=475)
     
 
 root = tk.Tk()
@@ -55,12 +55,12 @@ ScreenText = Label(root,
                    )
 
 PlayerHealthLabel = Label(root,
-                          text=command.PlayerHealth,
+                          text=f"Player Health: {command.PlayerHealth}",
                           background="navy",
                           fg="White"
                           )
 EnemyHealthLabel = Label(root,
-                         text=command.EnemyHealth,
+                         text=f"Player Health: {command.EnemyHealth}",
                          background="navy",
                          fg="White"
                          )
