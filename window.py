@@ -17,22 +17,20 @@ def battlebuttonshide():
 
 def shopbuttonsshow():
     command_tk.show_button(B_SHOP_BUYDAMAGE, 15, 500)
-    command_tk.show_button(B_SHOP_HEAL, 160, 500)
+    command_tk.show_button(B_SHOP_BUYHEAL, 160, 500)
     command_tk.show_button(B_SHOP_INFO, 305, 500)
     command_tk.show_button(B_SHOP_RETURN, 435, 500)
 
 def shopbuttonshide():
     command_tk.hide_button(B_SHOP_BUYDAMAGE)
-    command_tk.hide_button(B_SHOP_HEAL)
+    command_tk.hide_button(B_SHOP_BUYHEAL)
     command_tk.hide_button(B_SHOP_INFO)
     command_tk.hide_button(B_SHOP_RETURN)
 
 def infobuttonsshow():
-    command_tk.show_button(B_INFO_NEXT, 15, 500)
-    command_tk.show_button(B_INFO_BACK, 305, 500)
+    command_tk.show_button(B_INFO_BACK, 15, 500)
 
 def infobuttonshide():
-    command_tk.hide_button(B_INFO_NEXT)
     command_tk.hide_button(B_INFO_BACK)
     
 
@@ -47,7 +45,8 @@ ScreenText = Label(root,
                    text="A BATTLER'S DREAM \n Start?", 
                    font=("Arial", 20), 
                    background="navy",
-                   fg="White"
+                   fg="White",
+                   wraplength=500
                    )
 
 
@@ -74,6 +73,8 @@ B2 = Button(root,
             width=40, 
             height=5
             )
+
+
 B_FIGHT = Button(root,
                  text="Fight",
                  width=20,
@@ -86,7 +87,7 @@ B_SHOP = Button(root,
                 command=lambda: [
                     battlebuttonshide(),
                     shopbuttonsshow(),
-                    command_tk.changetext("Welcome to the Shop!", ScreenText)
+                    command_tk.changetext("Welcome to the Shop! \n What would you like?", ScreenText)
                 ]
                 )
 B_INFO = Button(root,
@@ -95,7 +96,8 @@ B_INFO = Button(root,
                 height=5,
                 command=lambda: [
                     battlebuttonshide(),
-                    infobuttonsshow()
+                    infobuttonsshow(),
+                    command_tk.changetext("Welcome to A Battler's Dream! The game is simple: Fight other battlers and level up! You can purchase upgrades in the shop! Have fun!", ScreenText)
                 ]
                 )
 B_QUIT = Button(root,
@@ -113,18 +115,19 @@ B_SHOP_BUYDAMAGE = Button(root,
                           width=20,
                           height=5
                           )
-B_SHOP_HEAL = Button(root,
-                     text="Heal",
-                     width=20,
-                     height=5
-                     )
+B_SHOP_BUYHEAL = Button(root,
+                        text="Heal",
+                        width=20,
+                        height=5
+                        )
 B_SHOP_INFO = Button(root,
                      text="Info",
                      width=20,
                      height=5,
                      command=lambda: [
                          shopbuttonshide(),
-                         infobuttonsshow()
+                         infobuttonsshow(),
+                         command_tk.changetext("Welcome to A Battler's Dream! The game is simple: Fight other battlers and level up! You can purchase upgrades in the shop! Have fun!", ScreenText)
                      ]
                      )
 B_SHOP_RETURN = Button(root,
@@ -138,18 +141,14 @@ B_SHOP_RETURN = Button(root,
                        ]
                        )
 
-B_INFO_NEXT = Button(root,
-                     text="Next",
-                     width=40,
-                     height=5
-                     )
-
 B_INFO_BACK = Button(root,
                      text="Go Back",
-                     width=40,
+                     width=80,
                      height=5,
                      command=lambda: [
-                         
+                         infobuttonshide(),
+                         battlebuttonsshow(),
+                         command_tk.changetext(command_tk.selected, ScreenText)
                      ]
                      )
 
