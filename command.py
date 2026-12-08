@@ -28,7 +28,8 @@ def name():
     name_pool = ["Jared", "Nico", "Jay", "Chris", "Roy", "Scott", "Theodore",
                 "Emma", "Alexia", "Naomi", "Molly", "Julie", "Hazel", "Sebastian",
                 "Nathan", "Aarav", "Joseph", "Munem", "Jivin", "Vince", "Ayrown",
-                "John", "Dan", "Dilan", "Joshua", "Zakir", "Vicky", "Wallace", "Phil", "Brian"]
+                "John", "Dan", "Dilan", "Joshua", "Zakir", "Vicky", "Wallace", "Phil", "Brian",
+                "Benjamin"]
     selected = "Fighter", random.choice(name_pool), "Would Like to Battle!"    
 
 def whatdonext():

@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import *
 
 import command_tk
+import command
 
 def battlebuttonsshow():
     command_tk.show_button(B_FIGHT, 15, 500)
@@ -32,6 +33,10 @@ def infobuttonsshow():
 
 def infobuttonshide():
     command_tk.hide_button(B_INFO_BACK)
+
+def showhealthstats():
+    PlayerHealthLabel.place(x=15, y=470)
+    EnemyHealthLabel.place(x=435, y=470)
     
 
 root = tk.Tk()
@@ -49,6 +54,17 @@ ScreenText = Label(root,
                    wraplength=500
                    )
 
+PlayerHealthLabel = Label(root,
+                          text=command.PlayerHealth,
+                          background="navy",
+                          fg="White"
+                          )
+EnemyHealthLabel = Label(root,
+                         text=command.EnemyHealth,
+                         background="navy",
+                         fg="White"
+                         )
+
 
 B1 = Button(root, 
             text="Yes", 
@@ -58,7 +74,8 @@ B1 = Button(root,
                 command_tk.changetext("Fight Started!", ScreenText),
                 command_tk.name(),
                 command_tk.changetext(command_tk.selected, ScreenText),
-                battlebuttonsshow()
+                battlebuttonsshow(),
+                showhealthstats()
                 ], 
             width=40, 
             height=5
