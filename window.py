@@ -9,11 +9,32 @@ def battlebuttonsshow():
     command_tk.show_button(B_INFO, 305, 500)
     command_tk.show_button(B_QUIT, 435, 500)
 
-def hidebattlebuttons():
+def battlebuttonshide():
     command_tk.hide_button(B_FIGHT)
     command_tk.hide_button(B_SHOP)
     command_tk.hide_button(B_INFO)
     command_tk.hide_button(B_QUIT)
+
+def shopbuttonsshow():
+    command_tk.show_button(B_SHOP_BUYDAMAGE, 15, 500)
+    command_tk.show_button(B_SHOP_HEAL, 160, 500)
+    command_tk.show_button(B_SHOP_INFO, 305, 500)
+    command_tk.show_button(B_SHOP_RETURN, 435, 500)
+
+def shopbuttonshide():
+    command_tk.hide_button(B_SHOP_BUYDAMAGE)
+    command_tk.hide_button(B_SHOP_HEAL)
+    command_tk.hide_button(B_SHOP_INFO)
+    command_tk.hide_button(B_SHOP_RETURN)
+
+def infobuttonsshow():
+    command_tk.show_button(B_INFO_NEXT, 15, 500)
+    command_tk.show_button(B_INFO_BACK, 305, 500)
+
+def infobuttonshide():
+    command_tk.hide_button(B_INFO_NEXT)
+    command_tk.hide_button(B_INFO_BACK)
+    
 
 root = tk.Tk()
 
@@ -61,12 +82,21 @@ B_FIGHT = Button(root,
 B_SHOP = Button(root,
                 text="Shop",
                 width=20,
-                height=5
+                height=5,
+                command=lambda: [
+                    battlebuttonshide(),
+                    shopbuttonsshow(),
+                    command_tk.changetext("Welcome to the Shop!", ScreenText)
+                ]
                 )
 B_INFO = Button(root,
                 text="Info",
                 width=20,
-                height=5
+                height=5,
+                command=lambda: [
+                    battlebuttonshide(),
+                    infobuttonsshow()
+                ]
                 )
 B_QUIT = Button(root,
                 text="QUIT",
@@ -77,8 +107,63 @@ B_QUIT = Button(root,
                 ]
                 )
 
+
+B_SHOP_BUYDAMAGE = Button(root,
+                          text="Upgrade",
+                          width=20,
+                          height=5
+                          )
+B_SHOP_HEAL = Button(root,
+                     text="Heal",
+                     width=20,
+                     height=5
+                     )
+B_SHOP_INFO = Button(root,
+                     text="Info",
+                     width=20,
+                     height=5,
+                     command=lambda: [
+                         shopbuttonshide(),
+                         infobuttonsshow()
+                     ]
+                     )
+B_SHOP_RETURN = Button(root,
+                       text="Leave",
+                       width=20,
+                       height=5,
+                       command=lambda: [
+                           shopbuttonshide(),
+                           battlebuttonsshow(),
+                           command_tk.changetext(command_tk.selected, ScreenText)
+                       ]
+                       )
+
+B_INFO_NEXT = Button(root,
+                     text="Next",
+                     width=40,
+                     height=5
+                     )
+
+B_INFO_BACK = Button(root,
+                     text="Go Back",
+                     width=40,
+                     height=5,
+                     command=lambda: [
+                         
+                     ]
+                     )
+
+EMERGENCY_QUIT = Button(root, 
+                        text="Force Quit",
+                        width=10,
+                        height=1,
+                        command= command_tk.shutDown
+                        )
+
+
 B1.place(x=15, y=500)
 B2.place(x=305, y=500)
+EMERGENCY_QUIT.place(x=0, y=0)
 ScreenText.place(relx=0.5, rely=0.5, anchor="center")
 
 
