@@ -32,6 +32,17 @@ def name():
                 "Benjamin"]
     selected = "Fighter", random.choice(name_pool), "Would Like to Battle!"    
 
+def damageturn():
+    global EnemyDamage
+    global EnemyHealth
+    global PlayerDamage
+    global PlayerHealth
+
+    EnemyHealth -= PlayerDamage
+    
+
+
+
 def whatdonext():
     global EnemyHealth
     global PlayerDamage

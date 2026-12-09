@@ -37,6 +37,10 @@ def infobuttonshide():
 def showhealthstats():
     PlayerHealthLabel.place(x=15, y=475)
     EnemyHealthLabel.place(x=435, y=475)
+
+def updatehealthstats():
+    command_tk.changetext(f"Player Health: {command.PlayerHealth}", PlayerHealthLabel)
+    command_tk.changetext(f"Enemy Health: {command.EnemyHealth}", EnemyHealthLabel)
     
 
 root = tk.Tk()
@@ -95,7 +99,14 @@ B2 = Button(root,
 B_FIGHT = Button(root,
                  text="Fight",
                  width=20,
-                 height=5
+                 height=5,
+                 command=lambda: [
+                     battlebuttonshide(),
+                     command.damageturn(),
+                     updatehealthstats(),
+                     command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
+                     
+                 ]
                  )
 B_SHOP = Button(root,
                 text="Shop",
