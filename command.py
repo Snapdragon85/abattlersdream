@@ -38,8 +38,7 @@ def damageturn():
     global PlayerDamage
     global PlayerHealth
 
-    EnemyHealth -= PlayerDamage
-    
+    EnemyHealth -= PlayerDamage 
 
 
 

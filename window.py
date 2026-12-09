@@ -41,6 +41,10 @@ def showhealthstats():
 def updatehealthstats():
     command_tk.changetext(f"Player Health: {command.PlayerHealth}", PlayerHealthLabel)
     command_tk.changetext(f"Enemy Health: {command.EnemyHealth}", EnemyHealthLabel)
+
+def dealdamageshow():
+    command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
+    command.wait(2)
     
 
 root = tk.Tk()
@@ -104,7 +108,6 @@ B_FIGHT = Button(root,
                      battlebuttonshide(),
                      command.damageturn(),
                      updatehealthstats(),
-                     command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
                      
                  ]
                  )
