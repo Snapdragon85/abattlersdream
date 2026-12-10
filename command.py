@@ -16,7 +16,7 @@ ShopHealPrice = 5
 
 EnemyMaxHealth = 10
 EnemyHealth = 10
-EnemyDamage = 1
+EnemyDamage = 9
 selected = "null"
 
 def wait(n):

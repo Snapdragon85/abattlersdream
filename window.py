@@ -42,6 +42,14 @@ def updatehealthstats():
     command_tk.changetext(f"Player Health: {command.PlayerHealth}", PlayerHealthLabel)
     command_tk.changetext(f"Enemy Health: {command.EnemyHealth}", EnemyHealthLabel)
 
+def battlewon():
+    command.EnemyHealth = command.EnemyMaxHealth
+    command_tk.name()
+    command_tk.changetext(command_tk.selected, ScreenText)
+    battlebuttonsshow()
+    updatehealthstats()
+
+
 def damageturn():
     battlebuttonshide()
     command.playerdamageturn()
@@ -49,11 +57,17 @@ def damageturn():
     command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
     if command.EnemyHealth <= 0: 
         root.after(2000, lambda: command_tk.changetext("Battle Won!", ScreenText))
+        root.after(4000, battlewon)
     else: 
         root.after(2000, lambda: command_tk.changetext(f"Took {command.EnemyDamage} Damage!", ScreenText))
         command.enemydamageturn()
         updatehealthstats()
-        root.after(2000, lambda: battlebuttonsshow())
+        if command.PlayerHealth <= 0:
+            root.after(4000, lambda: command_tk.changetext("GAME OVER", ScreenText))
+            root.after(6000, lambda: command_tk.shutDown())
+        else:
+            root.after(4000, lambda: [battlebuttonsshow(), command_tk.changetext("What will you do?", ScreenText)])
+        
 
     
     
