@@ -42,9 +42,20 @@ def updatehealthstats():
     command_tk.changetext(f"Player Health: {command.PlayerHealth}", PlayerHealthLabel)
     command_tk.changetext(f"Enemy Health: {command.EnemyHealth}", EnemyHealthLabel)
 
-def dealdamageshow():
+def damageturn():
+    battlebuttonshide()
+    command.playerdamageturn()
+    updatehealthstats()
     command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
-    command.wait(2)
+    if command.EnemyHealth <= 0: 
+        root.after(2000, lambda: command_tk.changetext("Battle Won!", ScreenText))
+    else: 
+        root.after(2000, lambda: command_tk.changetext(f"Took {command.EnemyDamage} Damage!", ScreenText))
+        command.enemydamageturn()
+        updatehealthstats()
+        root.after(2000, lambda: battlebuttonsshow())
+
+    
     
 
 root = tk.Tk()
@@ -105,10 +116,7 @@ B_FIGHT = Button(root,
                  width=20,
                  height=5,
                  command=lambda: [
-                     battlebuttonshide(),
-                     command.damageturn(),
-                     updatehealthstats(),
-                     
+                     damageturn()
                  ]
                  )
 B_SHOP = Button(root,
