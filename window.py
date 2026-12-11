@@ -79,6 +79,9 @@ def getpaid():
 def buydamage():
     if command.PlayerGold < command.ShopUpgradePrice:
         command_tk.changetext("Not enough Gold!", ScreenText)
+        damagebuttonshide()
+        shopbuttonsshow()
+        root.after(800, lambda: command_tk.changetext("Anything else catch your eye?", ScreenText))
     if command.PlayerGold >= command.ShopUpgradePrice:
         command.PlayerGold -= command.ShopUpgradePrice
         command.PlayerDamage += 2
@@ -94,14 +97,18 @@ def buydamage():
 
 def buyheal():
     if command.PlayerGold < command.ShopHealPrice:
+        healbuttonshide()
+        shopbuttonsshow()
         command_tk.changetext("Not enough Gold!", ScreenText)
+        root.after(800, lambda: command_tk.changetext("Anything else catch your eye?", ScreenText))
+
     if command.PlayerGold >= command.ShopHealPrice:
         command.PlayerGold -= command.ShopHealPrice
         command.PlayerHealth = command.PlayerMaxHealth
         command_tk.changetext("A deals a Deal!", ScreenText)
         updategoldstat()
         updatehealthstats()
-        damagebuttonshide()
+        healbuttonshide()
         shopbuttonsshow()
 
 def damageturn():
@@ -229,7 +236,7 @@ B_QUIT = Button(root,
 
 
 B_SHOP_BUYDAMAGE = Button(root,
-                          text="Upgrade",
+                          text=f"Upgrade \n (Costs: {command.ShopUpgradePrice}g)",
                           width=20,
                           height=5,
                           command=lambda: [
@@ -239,7 +246,7 @@ B_SHOP_BUYDAMAGE = Button(root,
                           bg="lightyellow"
                           )
 B_SHOP_BUYHEAL = Button(root,
-                        text="Heal",
+                        text=f"Heal \n (Costs: {command.ShopHealPrice}g)",
                         width=20,
                         height=5,
                         command=lambda: [
@@ -272,12 +279,13 @@ B_SHOP_RETURN = Button(root,
                        )
 
 B_SHOP_BUYDAMAGE_CONFIRM = Button(root,
-                                  text="Confirm",
+                                  text=f"Confirm \n (Costs: {command.ShopUpgradePrice}g)",
                                   width=40,
                                   height=5,
                                   command=lambda: [
                                       buydamage()
-                                  ]
+                                  ],
+                                  bg="lightyellow"
                                   )
 
 B_SHOP_BUYDAMAGE_DENY = Button(root,
@@ -287,16 +295,18 @@ B_SHOP_BUYDAMAGE_DENY = Button(root,
                                   command=lambda: [
                                       damagebuttonshide(),
                                       shopbuttonsshow()
-                                  ]
+                                  ],
+                                  bg="pink"
                                   )
 
 B_SHOP_BUYHEAL_CONFIRM = Button(root,
-                                  text="Confirm",
+                                  text=f"Confirm \n (Costs: {command.ShopHealPrice}g)",
                                   width=40,
                                   height=5,
                                   command=lambda: [
                                       buyheal()
-                                  ]
+                                  ],
+                                  bg="lightyellow"
                                   )
 
 B_SHOP_BUYHEAL_DENY = Button(root,
@@ -306,7 +316,8 @@ B_SHOP_BUYHEAL_DENY = Button(root,
                                   command=lambda: [
                                       healbuttonshide(),
                                       shopbuttonsshow()
-                                  ]
+                                  ],
+                                  bg="pink"
                                   )
 
 B_INFO_BACK = Button(root,
