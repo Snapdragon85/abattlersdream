@@ -90,6 +90,8 @@ def buydamage():
         command.EnemyDamage += 2
         command.ShopUpgradePrice += 5
         command_tk.changetext("A deals a Deal!", ScreenText)
+        B_SHOP_BUYDAMAGE.config(text=f"Upgrade \n (Costs: {command.ShopUpgradePrice}g)")
+        B_SHOP_BUYDAMAGE_CONFIRM.config(text=f"Confirm \n (Costs: {command.ShopUpgradePrice}g)")
         updategoldstat()
         updatehealthstats()
         damagebuttonshide()
