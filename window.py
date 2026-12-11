@@ -28,6 +28,22 @@ def shopbuttonshide():
     command_tk.hide_button(B_SHOP_INFO)
     command_tk.hide_button(B_SHOP_RETURN)
 
+def damagebuttonsshow():
+    command_tk.show_button(B_SHOP_BUYDAMAGE_CONFIRM, 15, 500)
+    command_tk.show_button(B_SHOP_BUYDAMAGE_DENY, 305, 500)
+
+def damagebuttonshide():
+    command_tk.hide_button(B_SHOP_BUYDAMAGE_CONFIRM)
+    command_tk.hide_button(B_SHOP_BUYDAMAGE_DENY)
+
+def healbuttonsshow():
+    command_tk.show_button(B_SHOP_BUYHEAL_CONFIRM, 15, 500)
+    command_tk.show_button(B_SHOP_BUYHEAL_DENY, 305, 500)
+
+def healbuttonshide():
+    command_tk.hide_button(B_SHOP_BUYHEAL_CONFIRM)
+    command_tk.hide_button(B_SHOP_BUYHEAL_DENY)
+
 def infobuttonsshow():
     command_tk.show_button(B_INFO_BACK, 15, 500)
 
@@ -60,6 +76,33 @@ def getpaid():
     command.PlayerGold += command.ShopUpgradePrice * 0.7
     updategoldstat()
 
+def buydamage():
+    if command.PlayerGold < command.ShopUpgradePrice:
+        command_tk.changetext("Not enough Gold!", ScreenText)
+    if command.PlayerGold >= command.ShopUpgradePrice:
+        command.PlayerGold -= command.ShopUpgradePrice
+        command.PlayerDamage += 2
+        command.PlayerMaxHealth + 5
+        command.EnemyMaxHealth += 5
+        command.EnemyDamage += 2
+        command.ShopUpgradePrice += 5
+        command_tk.changetext("A deals a Deal!", ScreenText)
+        updategoldstat()
+        updatehealthstats()
+        damagebuttonshide()
+        shopbuttonsshow()
+
+def buyheal():
+    if command.PlayerGold < command.ShopHealPrice:
+        command_tk.changetext("Not enough Gold!", ScreenText)
+    if command.PlayerGold >= command.ShopHealPrice:
+        command.PlayerGold -= command.ShopHealPrice
+        command.PlayerHealth = command.PlayerMaxHealth
+        command_tk.changetext("A deals a Deal!", ScreenText)
+        updategoldstat()
+        updatehealthstats()
+        damagebuttonshide()
+        shopbuttonsshow()
 
 def damageturn():
     battlebuttonshide()
@@ -136,7 +179,9 @@ B2 = Button(root,
                 command_tk.shutDown()
             ], 
             width=40, 
-            height=5
+            height=5,
+            bg="red",
+            fg="white"
             )
 
 
@@ -146,7 +191,8 @@ B_FIGHT = Button(root,
                  height=5,
                  command=lambda: [
                      damageturn()
-                 ]
+                 ],
+                 bg="lightgreen"
                  )
 B_SHOP = Button(root,
                 text="Shop",
@@ -156,7 +202,8 @@ B_SHOP = Button(root,
                     battlebuttonshide(),
                     shopbuttonsshow(),
                     command_tk.changetext("Welcome to the Shop! \n What would you like?", ScreenText)
-                ]
+                ],
+                bg="lightyellow"
                 )
 B_INFO = Button(root,
                 text="Info",
@@ -166,7 +213,8 @@ B_INFO = Button(root,
                     battlebuttonshide(),
                     infobuttonsshow(),
                     command_tk.changetext("Welcome to A Battler's Dream! The game is simple: Fight other battlers and level up! You can purchase upgrades in the shop! Have fun!", ScreenText)
-                ]
+                ],
+                bg="lightgrey"
                 )
 B_QUIT = Button(root,
                 text="QUIT",
@@ -174,19 +222,31 @@ B_QUIT = Button(root,
                 height=5,
                 command=lambda: [
                     command_tk.shutDown()
-                ]
+                ],
+                bg="red",
+                fg="white"
                 )
 
 
 B_SHOP_BUYDAMAGE = Button(root,
                           text="Upgrade",
                           width=20,
-                          height=5
+                          height=5,
+                          command=lambda: [
+                              damagebuttonsshow(),
+                              shopbuttonshide()
+                          ],
+                          bg="lightyellow"
                           )
 B_SHOP_BUYHEAL = Button(root,
                         text="Heal",
                         width=20,
-                        height=5
+                        height=5,
+                        command=lambda: [
+                            healbuttonsshow(),
+                            shopbuttonshide()
+                        ],
+                        bg="lightyellow"
                         )
 B_SHOP_INFO = Button(root,
                      text="Info",
@@ -196,7 +256,8 @@ B_SHOP_INFO = Button(root,
                          shopbuttonshide(),
                          infobuttonsshow(),
                          command_tk.changetext("Welcome to A Battler's Dream! The game is simple: Fight other battlers and level up! You can purchase upgrades in the shop! Have fun!", ScreenText)
-                     ]
+                     ],
+                     bg="lightgrey"
                      )
 B_SHOP_RETURN = Button(root,
                        text="Leave",
@@ -206,8 +267,47 @@ B_SHOP_RETURN = Button(root,
                            shopbuttonshide(),
                            battlebuttonsshow(),
                            command_tk.changetext(command_tk.selected, ScreenText)
-                       ]
+                       ],
+                       bg="pink"
                        )
+
+B_SHOP_BUYDAMAGE_CONFIRM = Button(root,
+                                  text="Confirm",
+                                  width=40,
+                                  height=5,
+                                  command=lambda: [
+                                      buydamage()
+                                  ]
+                                  )
+
+B_SHOP_BUYDAMAGE_DENY = Button(root,
+                                  text="Deny",
+                                  width=40,
+                                  height=5,
+                                  command=lambda: [
+                                      damagebuttonshide(),
+                                      shopbuttonsshow()
+                                  ]
+                                  )
+
+B_SHOP_BUYHEAL_CONFIRM = Button(root,
+                                  text="Confirm",
+                                  width=40,
+                                  height=5,
+                                  command=lambda: [
+                                      buyheal()
+                                  ]
+                                  )
+
+B_SHOP_BUYHEAL_DENY = Button(root,
+                                  text="Deny",
+                                  width=40,
+                                  height=5,
+                                  command=lambda: [
+                                      healbuttonshide(),
+                                      shopbuttonsshow()
+                                  ]
+                                  )
 
 B_INFO_BACK = Button(root,
                      text="Go Back",
@@ -224,7 +324,9 @@ EMERGENCY_QUIT = Button(root,
                         text="Force Quit",
                         width=10,
                         height=1,
-                        command= command_tk.shutDown
+                        command= command_tk.shutDown,
+                        bg="red",
+                        fg="white"
                         )
 
 

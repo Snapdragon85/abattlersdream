@@ -7,7 +7,7 @@ import shop
 
 PlayerMaxHealth = 10
 PlayerHealth = 10
-PlayerDamage = 10
+PlayerDamage = 2
 PlayerGold = 0
 AddedGold = 0
 
