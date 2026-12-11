@@ -126,7 +126,7 @@ def damageturn():
         updatehealthstats()
         if command.PlayerHealth <= 0:
             root.after(4000, lambda: command_tk.changetext("GAME OVER", ScreenText))
-            root.after(6000, lambda: command_tk.shutDown())
+            root.after(6000, lambda: command_tk.shutDown(root))
         else:
             root.after(4000, lambda: [battlebuttonsshow(), command_tk.changetext("What will you do?", ScreenText)])
         
@@ -183,7 +183,7 @@ B2 = Button(root,
             command=lambda: [
                 command_tk.hide_button(B1), 
                 command_tk.hide_button(B2), 
-                command_tk.shutDown()
+                command_tk.shutDown(root)
             ], 
             width=40, 
             height=5,
@@ -228,7 +228,7 @@ B_QUIT = Button(root,
                 width=20,
                 height=5,
                 command=lambda: [
-                    command_tk.shutDown()
+                    command_tk.shutDown(root)
                 ],
                 bg="red",
                 fg="white"
@@ -335,7 +335,9 @@ EMERGENCY_QUIT = Button(root,
                         text="Force Quit",
                         width=10,
                         height=1,
-                        command= command_tk.shutDown,
+                        command=lambda: [
+                            command_tk.shutDown(root)
+                        ],
                         bg="red",
                         fg="white"
                         )

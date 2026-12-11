@@ -12,9 +12,8 @@ def hide_button(widget):
 def show_button(widget, xpos, ypos):
     widget.place(x=xpos, y=ypos)
     
-def shutDown():
-    exitProgram = exit()
-    exitProgram.pack()
+def shutDown(thingy):
+    thingy.destroy()
 
 def confirm():
     global confirm
