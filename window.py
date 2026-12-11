@@ -42,12 +42,23 @@ def updatehealthstats():
     command_tk.changetext(f"Player Health: {command.PlayerHealth}", PlayerHealthLabel)
     command_tk.changetext(f"Enemy Health: {command.EnemyHealth}", EnemyHealthLabel)
 
+def showgoldstat():
+    PlayerGold.place(x=250, y=475)
+
+def updategoldstat():
+    command_tk.changetext(f"Gold: {command.PlayerGold}", PlayerGold)
+
 def battlewon():
     command.EnemyHealth = command.EnemyMaxHealth
     command_tk.name()
     command_tk.changetext(command_tk.selected, ScreenText)
     battlebuttonsshow()
     updatehealthstats()
+
+def getpaid():
+    command.AddedGold = command.ShopUpgradePrice * 0.7
+    command.PlayerGold += command.ShopUpgradePrice * 0.7
+    updategoldstat()
 
 
 def damageturn():
@@ -56,8 +67,9 @@ def damageturn():
     updatehealthstats()
     command_tk.changetext(f"Dealt {command.PlayerDamage} Damage!", ScreenText)
     if command.EnemyHealth <= 0: 
-        root.after(2000, lambda: command_tk.changetext("Battle Won!", ScreenText))
-        root.after(4000, battlewon)
+        root.after(2000, lambda: command_tk.changetext("Battle Won!", ScreenText)),
+        root.after(4000, lambda: [getpaid(), command_tk.changetext(f"Recieved {command.AddedGold} Gold!", ScreenText)])
+        root.after(6000, battlewon)
     else: 
         root.after(2000, lambda: command_tk.changetext(f"Took {command.EnemyDamage} Damage!", ScreenText))
         command.enemydamageturn()
@@ -68,9 +80,6 @@ def damageturn():
         else:
             root.after(4000, lambda: [battlebuttonsshow(), command_tk.changetext("What will you do?", ScreenText)])
         
-
-    
-    
 
 root = tk.Tk()
 
@@ -97,6 +106,11 @@ EnemyHealthLabel = Label(root,
                          background="navy",
                          fg="White"
                          )
+PlayerGold = Label(root,
+                   text=f"Gold: {command.PlayerGold}",
+                   background="navy",
+                   fg="white"
+                   )
 
 
 B1 = Button(root, 
@@ -108,7 +122,8 @@ B1 = Button(root,
                 command_tk.name(),
                 command_tk.changetext(command_tk.selected, ScreenText),
                 battlebuttonsshow(),
-                showhealthstats()
+                showhealthstats(),
+                showgoldstat()
                 ], 
             width=40, 
             height=5

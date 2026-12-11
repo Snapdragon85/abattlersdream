@@ -7,7 +7,7 @@ import shop
 
 PlayerMaxHealth = 10
 PlayerHealth = 10
-PlayerDamage = 2
+PlayerDamage = 10
 PlayerGold = 0
 AddedGold = 0
 
@@ -16,7 +16,7 @@ ShopHealPrice = 5
 
 EnemyMaxHealth = 10
 EnemyHealth = 10
-EnemyDamage = 9
+EnemyDamage = 1
 selected = "null"
 
 def wait(n):
