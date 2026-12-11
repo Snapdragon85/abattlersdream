@@ -1,5 +1,18 @@
 import command
 
+#Hello Reviewer! If you're wondering what this code is, this is the part of the code that was dedicated
+#to the shop part of the non graphical version of this project!
+
+#For context, this whole game started as a terminal game, one that you can play in the command prompt.
+#Since then, it has now became graphical, and now that it is graphical, I wanted to preserver some old code.
+#command.py is similar, it has lines of code that were never used and wont be used in the final version.
+#So if you were wondering on what this is, don't worry, its just my laziness not wanting to delete this file.
+#Nothing in this file was truly needed in the final graphics version
+
+#Happy Battling!
+#Snapdragon85
+
+
 def shop():
     
     global PlayerGold
